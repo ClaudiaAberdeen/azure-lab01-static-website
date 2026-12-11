@@ -1,13 +1,14 @@
 # Lab 01 — Hosting a Static Website in Azure
 
 **Author:** Claudia Aberdeen  
-**Status:** Deployment validated | Walkthrough and cleanup pending
 
 ## Project overview
 
 I deployed a public-facing static website using Azure Blob Storage's static website hosting feature. The objective was to deliver web content without provisioning or maintaining a virtual machine or traditional web server.
 
 This project demonstrates Azure resource organisation, managed storage, static content deployment and public endpoint validation. I reused my existing HTML/CSS website and deployed it to a new lab environment.
+
+**Video demonstration:** [Watch my Azure Static Website Hosting walkthrough on Loom](https://www.loom.com/share/6c71c78a53e046fb817dc5935d4fe57f)
 
 ## Architecture Diagram
 
@@ -24,11 +25,11 @@ dedicated web server or virtual machine.
 |---|---|
 | Cloud provider | Microsoft Azure |
 | Resource group | `rg-lab01-claudia` |
-| Storage account | `stlab01claudia` (planned name; confirm actual name) |
-| Region | East US (planned; confirm against portal) |
+| Storage account | `stlab01claudia`  |
+| Region | East US  |
 | Primary service | Azure Blob Storage or Azure Data Lake Storage |
-| Performance | Standard (planned) |
-| Redundancy | Locally-redundant storage (LRS) (planned) |
+| Performance | Standard |
+| Redundancy | Locally-redundant storage (LRS) |
 | Website container | `$web` |
 | Index document | `index.html` |
 | Development environment | Visual Studio Code / PowerShell |
