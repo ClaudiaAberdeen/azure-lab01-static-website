@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My First Cloud Site</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --azure: #0078d4;
+    --deep: #0b2a4a;
+    --sky-top: #0f5fb0;
+    --sky-bottom: #bfe3ff;
+    --cloud: #ffffff;
+    --sun: #ffb44a;
+    --ink: #10243a;
+    --muted: #4d6177;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+    color: var(--ink);
+    background: #f4f8fc;
+    line-height: 1.6;
+  }
+
+  /* Sky */
+  .sky {
+    position: relative;
+    min-height: 78vh;
+    display: flex;
+    align-items: center;
+    padding: 4rem 1.5rem 7rem;
+    background: linear-gradient(180deg, var(--sky-top) 0%, #4aa3e8 55%, var(--sky-bottom) 100%);
+    overflow: hidden;
+  }
+
+  .sun {
+    position: absolute;
+    top: 12%;
+    right: 12%;
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    background: var(--sun);
+    box-shadow: 0 0 0 18px rgba(255, 180, 74, 0.18), 0 0 0 40px rgba(255, 180, 74, 0.09);
+  }
+
+  .cloud {
+    position: absolute;
+    background: var(--cloud);
+    border-radius: 100px;
+    opacity: 0.92;
+    animation: drift linear infinite;
+  }
+  .cloud::before, .cloud::after {
+    content: "";
+    position: absolute;
+    background: var(--cloud);
+    border-radius: 50%;
+  }
+  .cloud::before { width: 50%; height: 140%; top: -70%; left: 14%; }
+  .cloud::after  { width: 38%; height: 110%; top: -45%; right: 12%; }
+
+  .c1 { width: 190px; height: 48px; top: 20%; left: -240px; animation-duration: 70s; }
+  .c2 { width: 130px; height: 34px; top: 46%; left: -240px; animation-duration: 95s; animation-delay: -40s; opacity: 0.7; }
+  .c3 { width: 240px; height: 60px; top: 66%; left: -300px; animation-duration: 120s; animation-delay: -75s; opacity: 0.8; }
+
+  @keyframes drift {
+    from { transform: translateX(0); }
+    to   { transform: translateX(calc(100vw + 560px)); }
+  }
+
+  .hero {
+    position: relative;
+    z-index: 2;
+    max-width: 760px;
+    margin: 0 auto;
+    width: 100%;
+  }
+
+  .hero h1 {
+    font-family: "Fraunces", Georgia, serif;
+    font-weight: 800;
+    font-size: clamp(2.4rem, 7vw, 4.6rem);
+    line-height: 1.05;
+    color: #ffffff;
+    letter-spacing: -0.02em;
+    text-shadow: 0 2px 24px rgba(11, 42, 74, 0.35);
+  }
+
+  .hero p {
+    margin-top: 1.4rem;
+    max-width: 52ch;
+    font-size: 1.15rem;
+    color: #eaf5ff;
+  }
+
+  .hero a.button {
+    display: inline-block;
+    margin-top: 2rem;
+    padding: 0.8rem 1.6rem;
+    border-radius: 999px;
+    background: var(--deep);
+    color: #fff;
+    text-decoration: none;
+    font-weight: 500;
+    transition: background 0.2s, transform 0.2s;
+  }
+  .hero a.button:hover { background: #07182c; transform: translateY(-2px); }
+  .hero a.button:focus-visible { outline: 3px solid var(--sun); outline-offset: 3px; }
+
+  /* Details panel overlaps the sky */
+  .details {
+    position: relative;
+    z-index: 3;
+    max-width: 760px;
+    margin: -4rem auto 0;
+    padding: 0 1.5rem;
+  }
+
+  .panel {
+    background: #fff;
+    border-radius: 18px;
+    padding: 2rem 2.2rem;
+    box-shadow: 0 18px 50px rgba(11, 42, 74, 0.14);
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1.6rem 2.4rem;
+  }
+
+  .panel h2 {
+    font-family: "Fraunces", Georgia, serif;
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--azure);
+    margin-bottom: 0.3rem;
+  }
+
+  .panel p { color: var(--muted); }
+
+  footer {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 3rem 1.5rem 3rem;
+    color: var(--muted);
+    font-size: 0.9rem;
+  }
+
+  @media (max-width: 520px) {
+    .sun { width: 64px; height: 64px; right: 8%; }
+    .panel { padding: 1.6rem 1.4rem; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .cloud { animation: none; left: 8%; }
+    .c2 { left: 50%; }
+    .c3 { left: 20%; }
+    html { scroll-behavior: auto; }
+  }
+</style>
+</head>
+<body>
+
+  <header class="sky">
+    <div class="sun" aria-hidden="true"></div>
+    <div class="cloud c1" aria-hidden="true"></div>
+    <div class="cloud c2" aria-hidden="true"></div>
+    <div class="cloud c3" aria-hidden="true"></div>
+
+    <div class="hero">
+      <h1>Hello and welcome from the cloud!</h1>
+      <p>This is Claudia’s static website, served straight from Azure Blob Storage.</p>
+      <a class="button" href="#details">See how it’s hosted</a>
+    </div>
+  </header>
+
+  <main class="details" id="details">
+    <section class="panel">
+      <div>
+        <h2>Hosted on</h2>
+        <p>Azure Blob Storage, using the static website feature.</p>
+      </div>
+      <div>
+        <h2>Deployed by</h2>
+        <p>Claudia</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    My first cloud site.
+  </footer>
+
+</body>
+</html>
